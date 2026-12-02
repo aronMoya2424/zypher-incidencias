@@ -1,0 +1,60 @@
+ZYPHER V1.0 — Evidencia de pruebas locales
+Entorno: PHP 8.4.24, Apache 2.4.68 (Linux), Node.js 22.16.0; sin pdo_mysql ni MySQL/MariaDB.
+
+1. Sintaxis PHP
+No syntax errors detected in ./config/database.php
+No syntax errors detected in ./public/index.php
+No syntax errors detected in ./app/Core/Config.php
+No syntax errors detected in ./app/Core/Request.php
+No syntax errors detected in ./app/Core/Router.php
+No syntax errors detected in ./app/Core/Database.php
+No syntax errors detected in ./app/Core/Response.php
+No syntax errors detected in ./app/Controllers/HomeController.php
+No syntax errors detected in ./app/Controllers/HealthController.php
+No syntax errors detected in ./app/Views/home.php
+No syntax errors detected in ./routes/api.php
+No syntax errors detected in ./routes/web.php
+No syntax errors detected in ./tests/unit.php
+No syntax errors detected in ./tests/dev-router.php
+No syntax errors detected in ./tests/database.php
+No syntax errors detected in ./bootstrap.php
+
+2. Pruebas unitarias
+OK: Ruta relativa bajo htdocs y query string
+OK: Acceso directo a index.php
+OK: No elimina un prefijo parcial
+OK: Despacho y respuesta JSON
+OK: Ruta inexistente
+OK: Método incorrecto y cabecera Allow
+6 pruebas aprobadas.
+
+3. Sintaxis JavaScript
+OK: health.js
+
+4. Pruebas HTTP con servidor PHP integrado (resultados observados)
+OK: GET / → HTTP 200
+OK: GET /assets/css/app.css → HTTP 200
+OK: GET /assets/js/health.js → HTTP 200
+OK: GET /api/health → HTTP 503 (error controlado, sin exponer detalles del driver)
+OK: POST /api/health → HTTP 405 (Allow: GET)
+OK: GET /api/no-existe → HTTP 404
+OK: GET /.env → HTTP 404
+OK: GET /config/database.php → HTTP 404
+
+5. Pruebas HTTP con Apache bajo subcarpeta (resultados observados)
+Se detectó una redirección incorrecta desde la raíz del proyecto y se corrigió .htaccess; se repitieron las pruebas.
+OK: GET /zypher-incidencias/ → redirige a /public/ y devuelve HTTP 200
+OK: GET /zypher-incidencias/public/ → HTTP 200
+OK: GET /zypher-incidencias/public/assets/css/app.css → HTTP 200
+OK: GET /zypher-incidencias/public/assets/js/health.js → HTTP 200
+OK: GET /zypher-incidencias/public/api/health → HTTP 503
+OK: POST /zypher-incidencias/public/api/health → HTTP 405
+OK: GET /zypher-incidencias/public/api/no-existe → HTTP 404
+OK: GET /zypher-incidencias/.env → HTTP 403 (archivo temporal de prueba)
+OK: GET /zypher-incidencias/config/database.php → HTTP 403
+OK: GET /zypher-incidencias/database/schema.sql → HTTP 403
+OK: GET /zypher-incidencias/storage/logs/php-error.log → HTTP 403
+
+6. Prueba de conexión real (bloqueada)
+No se pudo verificar la BD: La extensión pdo_mysql no está habilitada.
+Pendiente: importar SQL en XAMPP, comprobar HTTP 200, catálogos y conexión real; no se ha realizado prueba visual en navegador.

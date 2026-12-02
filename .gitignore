@@ -1,0 +1,9 @@
+.env
+.env.*
+!.env.example
+/storage/logs/*
+!/storage/logs/.gitignore
+/vendor/
+.idea/
+.vscode/
+.DS_Store
